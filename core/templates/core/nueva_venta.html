@@ -1,0 +1,25 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Nueva Venta{% endblock %}
+
+{% block content %}
+    <h1 style="color: #00ffcc; text-align: center;">Registrar Nueva Venta</h1>
+    
+    <div style="max-width: 600px; margin: 0 auto; background-color: #2a2a2a; padding: 20px; border-radius: 8px;">
+        <form method="post">
+            {% csrf_token %}
+            
+            <h3 style="color: #ffaa00;">Datos del Cliente</h3>
+            {{ venta_form.as_p }}
+            
+            <hr style="border-color: #444; margin: 20px 0;">
+            
+            <h3 style="color: #ffaa00;">Producto a vender</h3>
+            {{ linea_form.as_p }}
+            
+            <button type="submit" style="width: 100%; padding: 10px; background-color: #00ffcc; color: #1a1a1a; font-weight: bold; border: none; border-radius: 5px; cursor: pointer; margin-top: 20px;">
+                Registrar Venta
+            </button>
+        </form>
+    </div>
+{% endblock %}

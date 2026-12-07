@@ -1,0 +1,20 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Catálogo - The Gaming Consultant{% endblock %}
+
+{% block content %}
+    <h1 style="color: #00ffcc; text-align: center;">Nuestro Catálogo de PCs Gaming</h1>
+    
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px;">
+        {% for producto in productos %}
+            <div style="background-color: #2a2a2a; border: 1px solid #444; padding: 15px; border-radius: 8px;">
+                <h2 style="color: #00ffcc; margin-top: 0; font-size: 1.2em;">{{ producto.nombre }}</h2>
+                <p style="color: #aaa; font-size: 0.9em; margin-bottom: 10px;">CPU: {{ producto.cpu }} | GPU: {{ producto.gpu }} | RAM: {{ producto.ram }}</p>
+                <p style="font-size: 1.5em; color: #ffaa00; font-weight: bold;">${{ producto.precio }}</p>
+                <p><strong>Stock disponible:</strong> {{ producto.stock }}</p>
+            </div>
+        {% empty %}
+            <p>No hay productos en el catálogo todavía.</p>
+        {% endfor %}
+    </div>
+{% endblock %}

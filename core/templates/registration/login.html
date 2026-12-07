@@ -1,0 +1,17 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Iniciar Sesión{% endblock %}
+
+{% block content %}
+    <div style="max-width: 400px; margin: 50px auto; background-color: #2a2a2a; padding: 20px; border-radius: 8px; border: 1px solid #444;">
+        <h2 style="color: #00ffcc; text-align: center;">Iniciar Sesión</h2>
+        
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" style="width: 100%; padding: 10px; background-color: #00ffcc; color: #1a1a1a; font-weight: bold; border: none; border-radius: 5px; cursor: pointer;">
+                Entrar
+            </button>
+        </form>
+    </div>
+{% endblock %}

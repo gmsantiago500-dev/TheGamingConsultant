@@ -1,0 +1,44 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Historial de Ventas{% endblock %}
+
+{% block content %}
+    <h1 style="color: #00ffcc; text-align: center;">Historial de Ventas</h1>
+
+    <table style="width: 100%; border-collapse: collapse; margin-top: 20px; background-color: #2a2a2a;">
+        <thead>
+            <tr style="border-bottom: 2px solid #00ffcc;">
+                <th style="padding: 10px; text-align: left;">ID</th>
+                <th style="padding: 10px; text-align: left;">Fecha</th>
+                <th style="padding: 10px; text-align: left;">Cliente</th>
+                <th style="padding: 10px; text-align: left;">Total</th>
+                <th style="padding: 10px; text-align: left;">Estado</th>
+                <th style="padding: 10px; text-align: left;">Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for venta in ventas %}
+            <tr style="border-bottom: 1px solid #444;">
+                <td style="padding: 10px;">{{ venta.id }}</td>
+                <td style="padding: 10px;">{{ venta.fecha|date:"d/m/Y H:i" }}</td>
+                <td style="padding: 10px;">{{ venta.cliente.nombre }}</td>
+                <td style="padding: 10px;">${{ venta.total }}</td>
+                <td style="padding: 10px;">
+                    {% if venta.anulada %}
+                        <span style="color: red;">Anulada</span>
+                    {% else %}
+                        <span style="color: #00ffcc;">Completada</span>
+                    {% endif %}
+                </td>
+                <td style="padding: 10px;">
+                    {% if not venta.anulada %}
+                        <a href="{% url 'anular_venta' venta.id %}" style="color: #ffaa00; text-decoration: none;">Anular y devolver stock</a>
+                    {% else %}
+                        -
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

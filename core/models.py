@@ -27,3 +27,39 @@ class Producto(models.Model):
     
     def __str__(self):
         return self.nombre
+
+class Cliente(models.Model):
+    nombre = models.CharField(max_length=100)
+    dni = models.CharField(max_length=20, unique=True)
+    email = models.EmailField()
+    telefono = models.CharField(max_length=20)
+    
+    def __str__(self):
+        return f"{self.nombre} ({self.dni})"
+
+class Venta(models.Model):
+    cliente = models.ForeignKey(Cliente, on_delete=models.CASCADE)
+    fecha = models.DateTimeField(auto_now_add=True)
+    total = models.DecimalField(max_digits=10, decimal_places=2, default=0.00)
+    anulada = models.BooleanField(default=False)
+    
+    def __str__(self):
+        return f"Venta {self.id} - {self.cliente.nombre}"
+
+class LineaVenta(models.Model):
+    venta = models.ForeignKey(Venta, on_delete=models.CASCADE, related_name='lineas')
+    producto = models.ForeignKey(Producto, on_delete=models.CASCADE)
+    cantidad = models.IntegerField()
+    subtotal = models.DecimalField(max_digits=10, decimal_places=2)
+    
+    def __str__(self):
+        return f"{self.cantidad}x {self.producto.nombre} (Venta {self.venta.id})"
+
+class Recomendacion(models.Model):
+    fecha = models.DateTimeField(auto_now_add=True)
+    perfil_juego = models.CharField(max_length=100)
+    presupuesto = models.DecimalField(max_digits=10, decimal_places=2)
+    productos_sugeridos = models.TextField() 
+    
+    def __str__(self):
+        return f"Recomendación {self.id} - {self.perfil_juego}"
