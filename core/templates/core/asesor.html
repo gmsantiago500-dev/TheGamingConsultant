@@ -1,0 +1,32 @@
+{% extends 'core/base.html' %}
+{% block title %}Asesor Experto{% endblock %}
+{% block content %}
+    <h1 style="color: #00ffcc; text-align: center;">Asesor de Compra Inteligente</h1>
+    <p style="text-align: center; color: #aaa;">Dinos qué buscas y te recomendaremos el mejor PC para ti.</p>
+
+    <div style="max-width: 600px; margin: 20px auto; background-color: #2a2a2a; padding: 20px; border-radius: 8px;">
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" style="width: 100%; padding: 10px; background-color: #00ffcc; color: #1a1a1a; font-weight: bold; border: none; border-radius: 5px; cursor: pointer; margin-top: 10px;">
+                Obtener Recomendación
+            </button>
+        </form>
+    </div>
+
+    {% if recomendaciones is not None %}
+        <h2 style="color: #ffaa00; text-align: center; margin-top: 40px;">Nuestras 3 mejores opciones para ti:</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px;">
+            {% for producto in recomendaciones %}
+                <div style="background-color: #2a2a2a; border: 1px solid #00ffcc; padding: 15px; border-radius: 8px;">
+                    <h3 style="color: #00ffcc; margin-top: 0;">{{ producto.nombre }}</h3>
+                    <p style="color: #aaa;">CPU: {{ producto.cpu }} | GPU: {{ producto.gpu }}</p>
+                    <p style="font-size: 1.5em; color: #ffaa00; font-weight: bold;">${{ producto.precio }}</p>
+                    <a href="{% url 'detalle_producto' producto.id %}" style="display: inline-block; padding: 8px 15px; background-color: #00ffcc; color: #1a1a1a; text-decoration: none; font-weight: bold; border-radius: 5px; margin-top: 10px;">Ver detalles</a>
+                </div>
+            {% empty %}
+                <p style="text-align: center; color: red;">No tenemos PCs que encajen con tu perfil y presupuesto ahora mismo.</p>
+            {% endfor %}
+        </div>
+    {% endif %}
+{% endblock %}

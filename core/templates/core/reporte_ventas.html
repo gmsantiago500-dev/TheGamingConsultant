@@ -1,0 +1,25 @@
+{% extends 'core/base.html' %}
+{% block title %}Reporte de Ventas{% endblock %}
+{% block content %}
+    <h1 style="color: #00ffcc;">Reporte de Ventas</h1>
+    <h3 style="color: white; margin-bottom: 20px;">Facturación Total: <span style="color: #ffaa00;">${{ total_facturado }}</span></h3>
+    
+    <table style="width: 100%; border-collapse: collapse; background-color: #2a2a2a; text-align: left;">
+        <tr style="border-bottom: 2px solid #00ffcc; color: #00ffcc;">
+            <th style="padding: 10px;">ID Venta</th>
+            <th style="padding: 10px;">Fecha</th>
+            <th style="padding: 10px;">Cliente</th>
+            <th style="padding: 10px;">Total</th>
+        </tr>
+        {% for venta in ventas %}
+        <tr style="border-bottom: 1px solid #444;">
+            <td style="padding: 10px;">#{{ venta.id }}</td>
+            <td style="padding: 10px;">{{ venta.fecha|date:"d/m/Y H:i" }}</td>
+            <td style="padding: 10px;">{{ venta.cliente.nombre }}</td>
+            <td style="padding: 10px; color: #ffaa00;">${{ venta.total }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="4" style="padding: 10px; text-align: center;">No hay ventas registradas.</td></tr>
+        {% endfor %}
+    </table>
+{% endblock %}

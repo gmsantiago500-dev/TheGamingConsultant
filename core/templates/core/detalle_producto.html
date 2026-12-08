@@ -1,0 +1,23 @@
+{% extends 'core/base.html' %}
+{% block title %}{{ producto.nombre }}{% endblock %}
+{% block content %}
+    <div style="max-width: 800px; margin: 0 auto; background-color: #2a2a2a; padding: 30px; border-radius: 8px; border: 1px solid #444;">
+        <h1 style="color: #00ffcc;">{{ producto.nombre }}</h1>
+        <h2 style="color: #ffaa00;">${{ producto.precio }}</h2>
+        
+        <hr style="border-color: #444; margin: 20px 0;">
+        
+        <h3 style="color: white;">Especificaciones Técnicas:</h3>
+        <ul style="color: #aaa; line-height: 1.8; font-size: 1.1em;">
+            <li><strong>Formato:</strong> {{ producto.get_formato_display }}</li>
+            <li><strong>Procesador (CPU):</strong> {{ producto.cpu }}</li>
+            <li><strong>Gráfica (GPU):</strong> {{ producto.gpu }}</li>
+            <li><strong>Memoria RAM:</strong> {{ producto.ram }}</li>
+            <li><strong>Categoría:</strong> {{ producto.categoria.nombre }}</li>
+        </ul>
+        
+        <p style="margin-top: 30px; font-size: 1.2em;"><strong>Stock disponible:</strong> <span style="color: #00ffcc;">{{ producto.stock }} unidades</span></p>
+        
+        <a href="{% url 'catalogo' %}" style="display: inline-block; margin-top: 20px; padding: 10px 20px; background-color: #444; color: white; text-decoration: none; border-radius: 5px;">Volver al catálogo</a>
+    </div>
+{% endblock %}

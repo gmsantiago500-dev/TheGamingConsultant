@@ -22,6 +22,7 @@ class Producto(models.Model):
     cpu = models.CharField(max_length=50)
     gpu = models.CharField(max_length=50)
     ram = models.CharField(max_length=50)
+    formato = models.CharField(max_length=20, choices=[('sobremesa', 'Sobremesa'), ('portatil', 'Portátil')], default='sobremesa')
     precio = models.DecimalField(max_digits=10, decimal_places=2)
     stock = models.IntegerField()
     
