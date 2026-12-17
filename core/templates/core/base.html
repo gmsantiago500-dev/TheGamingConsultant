@@ -16,11 +16,16 @@
         <div>
             <a href="{% url 'catalogo' %}">Catálogo</a>
             <a href="{% url 'asesor' %}">Asesor de Compra</a>
+            {% if user.is_authenticated %}
+                <a href="{% url 'ver_carrito' %}">🛒 Mi Carrito</a>
+                <a href="{% url 'mis_pedidos' %}">📦 Mis Pedidos</a>
+            {% endif %}
             {% if user.is_staff %}
                 <a href="{% url 'nueva_venta' %}">Vender</a>
                 <a href="{% url 'lista_ventas' %}">Historial Ventas</a>
                 <a href="{% url 'reporte_ventas' %}">Reporte Ventas</a>
                 <a href="{% url 'reporte_stock_bajo' %}">Stock Bajo</a>
+                <a href="{% url 'lista_ordenes_compra' %}">Compras</a>
                 <a href="{% url 'dashboard_estadisticas' %}">Estadísticas</a>
             {% endif %}          
         </div>

@@ -12,6 +12,7 @@
                 <p style="color: #aaa; font-size: 0.9em; margin-bottom: 10px;">CPU: {{ producto.cpu }} | GPU: {{ producto.gpu }} | RAM: {{ producto.ram }}</p>
                 <p style="font-size: 1.5em; color: #ffaa00; font-weight: bold;">${{ producto.precio }}</p>
                 <p><strong>Stock disponible:</strong> {{ producto.stock }}</p>
+                <a href="{% url 'agregar_al_carrito' producto.id %}" style="display: block; text-align: center; margin-top: 10px; padding: 8px; background-color: #00ffcc; color: #1a1a1a; text-decoration: none; font-weight: bold; border-radius: 5px;">Añadir al Carrito</a>
             </div>
         {% empty %}
             <p>No hay productos en el catálogo todavía.</p>

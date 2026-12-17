@@ -3,8 +3,7 @@
 {% block content %}
     <div style="max-width: 800px; margin: 0 auto; background-color: #2a2a2a; padding: 30px; border-radius: 8px; border: 1px solid #444;">
         <h1 style="color: #00ffcc;">{{ producto.nombre }}</h1>
-        <h2 style="color: #ffaa00;">${{ producto.precio }}</h2>
-        
+        <h2 style="color: #ffaa00;">${{ producto.precio }}</h2>        
         <hr style="border-color: #444; margin: 20px 0;">
         
         <h3 style="color: white;">Especificaciones Técnicas:</h3>
@@ -19,5 +18,6 @@
         <p style="margin-top: 30px; font-size: 1.2em;"><strong>Stock disponible:</strong> <span style="color: #00ffcc;">{{ producto.stock }} unidades</span></p>
         
         <a href="{% url 'catalogo' %}" style="display: inline-block; margin-top: 20px; padding: 10px 20px; background-color: #444; color: white; text-decoration: none; border-radius: 5px;">Volver al catálogo</a>
+        <a href="{% url 'agregar_al_carrito' producto.id %}" style="display: inline-block; margin-top: 20px; padding: 10px 20px; background-color: #00ffcc; color: #1a1a1a; text-decoration: none; font-weight: bold; border-radius: 5px; font-size: 1.2em;">🛒 Añadir al Carrito</a>    
     </div>
 {% endblock %}

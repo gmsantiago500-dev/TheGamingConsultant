@@ -1,0 +1,12 @@
+{% extends 'core/base.html' %}
+{% block title %}Compra Exitosa{% endblock %}
+{% block content %}
+    <div style="max-width: 600px; margin: 50px auto; text-align: center; background-color: #2a2a2a; padding: 40px; border-radius: 8px; border: 2px solid #00ffcc;">
+        <h1 style="color: #00ffcc; font-size: 2.5em; margin-bottom: 10px;">¡Gracias por tu compra!</h1>
+        <p style="color: white; font-size: 1.2em;">Tu pedido <strong>#{{ venta.id }}</strong> ha sido procesado correctamente.</p>
+        <p style="color: #ffaa00; font-size: 1.5em; font-weight: bold;">Total Pagado: ${{ venta.total }}</p>
+        <p style="color: #aaa;">Hemos descontado los productos del stock y enviado la confirmación.</p>
+        
+        <a href="{% url 'catalogo' %}" style="display: inline-block; margin-top: 30px; padding: 10px 20px; background-color: #00ffcc; color: #1a1a1a; text-decoration: none; font-weight: bold; border-radius: 5px;">Volver al inicio</a>
+    </div>
+{% endblock %}
